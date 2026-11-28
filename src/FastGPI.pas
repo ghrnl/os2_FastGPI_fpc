@@ -7,12 +7,12 @@ uses os2def, pmwin, pmgpi, pmbitmap, pmdev, doscalls;
 {$i pmgpi.inc}
 
 const
-  MULT=3; // default 1, max 4, depending on screensize
+  MULT=2; // default 1, max 4, depending on screensize
   NUM_MASSES_X = MULT*320;
   NUM_MASSES_Y = MULT*240; // product is larger than MAXINT
   
-  npal = 33; // entries in palette
-  nrgb = 33; // entries in RGBmap, typ. equal to npal (!)
+  npal =   32; // entries in palette
+  nrgb = npal; // entries in RGBmap, typ. equal to npal (!)
 
 type
   HDC  = cardinal; // ! longword
@@ -34,7 +34,7 @@ var
   pbmi: PBITMAPINFO2;
   // BYTE RGBmap[32]; so size 32, indices 0 to 31
   // Pascal: add one element (!)
-  RGBmap: array [0..nrgb-1] of byte; // GRE change into 33 elements given code (e.g. DisplayPlane)
+  RGBmap: array [0..nrgb-1] of byte;
   
   Bitmap: array [0..NUM_MASSES_X*NUM_MASSES_Y-1] of byte;
   aptl: array [0..3-1] of POINTL = ((x:0;y:0),(x:NUM_MASSES_X;y:NUM_MASSES_Y),(x:0;y:0));
@@ -67,7 +67,7 @@ begin
         disp_val := max_disp_val;
       if (disp_val < min_disp_val) then
         disp_val := min_disp_val;
-      Bitmap[y*NUM_MASSES_X+x] := RGBmap[disp_val]; // so 33 elements in RGBmap !!
+      Bitmap[y*NUM_MASSES_X+x] := RGBmap[disp_val];
     end; {for x}
   end; {for y}
   
